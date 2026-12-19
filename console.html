@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playtest – project console</title>
+<link rel="icon" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0F}
+a{color:#FDDA24;text-decoration:none}a:hover{color:#FFE873}
+.px{font-family:'Press Start 2P',monospace}
+.maze{border:4px double #7A6FF0;border-radius:14px}
+.mut{color:#A9A6B8}
+.tile{background:#14141C;border-radius:12px}
+.nav a{display:flex;align-items:center;gap:10px;padding:12px;border-radius:8px;color:#D9D6CC;font-size:14px}
+.nav a.on{background:#2A2610;color:#FDDA24;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;font-family:'Press Start 2P',monospace;font-size:10px;border-radius:6px}
+.row{display:flex;gap:14px;align-items:center;padding:14px 16px;border-bottom:1px solid #22222F;font-size:14px;color:#F5F3EA}
+.bar{height:10px;background:#26263A}.bar div{height:10px;background:#FDDA24}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #0A0A0F; color: #F5F3EA; font-family: 'Atkinson Hyperlegible', sans-serif; display: flex; flex-wrap: wrap">
+  <nav class="nav" style="flex: 1 1 230px; box-sizing: border-box; padding: 24px 16px; border-right: 4px double #7A6FF0; display: flex; flex-direction: column; gap: 4px">
+    <a href="index.html" style="padding: 0 12px 6px; display: flex; gap: 10px; align-items: center"><svg width="24" height="24" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#FDDA24" d="M4 0h2v1h-2zM4 1h2v1h-2zM3 2h4v1h-4zM0 3h10v1h-10zM1 4h2v1h-2zM4 4h2v1h-2zM7 4h2v1h-2zM2 5h6v1h-6zM2 6h2v1h-2zM6 6h2v1h-2zM1 7h3v1h-3zM6 7h3v1h-3zM1 8h2v1h-2zM7 8h2v1h-2zM0 9h1v1h-1zM9 9h1v1h-1z"></path><path fill="#0A0A0F" d="M3 4h1v1h-1zM6 4h1v1h-1z"></path><path fill="#F5F3EA" d="M4 6h2v1h-2z"></path></svg><span class="px" style="font-size: 12px; color: #F5F3EA">PLAYTEST</span></a>
+    <span class="px" style="font-size: 8px; color: #00C2CF; padding: 0 12px 18px">PROJECT CONSOLE</span>
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 12px 18px; font-weight: 700"><img src="assets/logos/sendall.png" alt="sendall logo" style="width: 30px; height: 30px; border-radius: 8px; object-fit: cover">sendall</div>
+    <a class="on" href="console.html">Overview</a>
+    <a href="console.html">Review queue <span style="margin-left: auto; font-size: 12px; background: #FDDA24; color: #0A0A0F; padding: 1px 7px; border-radius: 4px">38</span></a>
+    <a href="builder.html">Missions &amp; quests</a>
+    <a href="builder.html">Bonus pool</a>
+    <a href="console.html">Ideas board</a>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 30px 40px 52px; display: flex; flex-direction: column; gap: 28px; max-width: 1220px">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px">
+      <div><div class="px" style="font-size: 10px; color: #00C2CF">SEASON 01 · DAY 18 / 31</div><h1 class="px" style="margin: 14px 0 0; font-size: 24px; font-weight: 400">SCOREBOARD</h1></div>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap"><a class="btn" href="#" style="border: 2px solid #F5F3EA; color: #F5F3EA">EXPORT REPORT</a><a class="btn" href="#" style="background: #FDDA24; color: #0A0A0F">+ NEW MISSION</a></div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px">
+      <div class="tile" style="padding: 18px; border-left: 6px solid #FDDA24"><div class="mut" style="font-size: 13px">New players</div><div class="px" style="font-size: 22px; margin-top: 12px">812</div><div style="font-size: 12px; color: #FDDA24; margin-top: 8px">+214 this week</div></div>
+      <div class="tile" style="padding: 18px; border-left: 6px solid #00C2CF"><div class="mut" style="font-size: 13px">Came back (7-day)</div><div class="px" style="font-size: 22px; margin-top: 12px">31%</div><div class="mut" style="font-size: 12px; margin-top: 8px">252 wallets</div></div>
+      <div class="tile" style="padding: 18px; border-left: 6px solid #FF6B6B"><div class="mut" style="font-size: 13px">Bugs caught</div><div class="px" style="font-size: 22px; margin-top: 12px">146</div><div class="mut" style="font-size: 12px; margin-top: 8px">38 waiting for you</div></div>
+      <div class="tile" style="padding: 18px; border-left: 6px solid #C9BFFF"><div class="mut" style="font-size: 13px">Ideas</div><div class="px" style="font-size: 22px; margin-top: 12px">58</div><div class="mut" style="font-size: 12px; margin-top: 8px">12 with 20+ votes</div></div>
+    </div>
+
+    <section style="display: flex; flex-direction: column; gap: 14px">
+      <h2 class="px" style="margin: 0; font-size: 13px; font-weight: 400">BOSS BUGS <span class="mut" style="font-family: 'Atkinson Hyperlegible', sans-serif; font-size: 13px">· grouped by the referee</span></h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px">
+        <div class="maze" style="padding: 18px; display: flex; gap: 14px; align-items: center; border-color: #FF6B6B"><svg width="40" height="32" viewBox="0 0 10 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#FF6B6B" d="M3 0h1v1h-1zM6 0h1v1h-1zM3 1h1v1h-1zM6 1h1v1h-1zM2 2h6v1h-6zM0 3h3v1h-3zM4 3h2v1h-2zM7 3h3v1h-3zM1 4h8v1h-8zM0 5h2v1h-2zM3 5h4v1h-4zM8 5h2v1h-2zM1 6h8v1h-8zM0 7h1v1h-1zM2 7h2v1h-2zM6 7h2v1h-2zM9 7h1v1h-1z"></path><path fill="#0A0A0F" d="M3 3h1v1h-1zM6 3h1v1h-1zM2 5h1v1h-1zM7 5h1v1h-1z"></path><path fill="#F5F3EA" d="M4 1h2v1h-2z"></path></svg><div><div style="font-weight: 700">CSV fails on big files</div><div class="mut" style="font-size: 12px">23 reports · high · 4 videos</div></div></div>
+        <div class="maze" style="padding: 18px; display: flex; gap: 14px; align-items: center"><svg width="40" height="32" viewBox="0 0 10 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#C9BFFF" d="M3 0h1v1h-1zM6 0h1v1h-1zM3 1h1v1h-1zM6 1h1v1h-1zM2 2h6v1h-6zM0 3h3v1h-3zM4 3h2v1h-2zM7 3h3v1h-3zM1 4h8v1h-8zM0 5h2v1h-2zM3 5h4v1h-4zM8 5h2v1h-2zM1 6h8v1h-8zM0 7h1v1h-1zM2 7h2v1h-2zM6 7h2v1h-2zM9 7h1v1h-1z"></path><path fill="#0A0A0F" d="M3 3h1v1h-1zM6 3h1v1h-1zM2 5h1v1h-1zM7 5h1v1h-1z"></path><path fill="#F5F3EA" d="M4 1h2v1h-2z"></path></svg><div><div style="font-weight: 700">Fees hidden before confirm</div><div class="mut" style="font-size: 12px">17 reports · also top idea</div></div></div>
+        <div class="maze" style="padding: 18px; display: flex; gap: 14px; align-items: center"><svg width="40" height="32" viewBox="0 0 10 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#00C2CF" d="M3 0h1v1h-1zM6 0h1v1h-1zM3 1h1v1h-1zM6 1h1v1h-1zM2 2h6v1h-6zM0 3h3v1h-3zM4 3h2v1h-2zM7 3h3v1h-3zM1 4h8v1h-8zM0 5h2v1h-2zM3 5h4v1h-4zM8 5h2v1h-2zM1 6h8v1h-8zM0 7h1v1h-1zM2 7h2v1h-2zM6 7h2v1h-2zM9 7h1v1h-1z"></path><path fill="#0A0A0F" d="M3 3h1v1h-1zM6 3h1v1h-1zM2 5h1v1h-1zM7 5h1v1h-1z"></path><path fill="#F5F3EA" d="M4 1h2v1h-2z"></path></svg><div><div style="font-weight: 700">Trustline step confuses</div><div class="mut" style="font-size: 12px">9 reports · first-time wallets</div></div></div>
+      </div>
+    </section>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+      <section class="tile" style="flex: 2 1 360px; min-width: 0; overflow: hidden">
+        <div class="row" style="justify-content: space-between"><span class="px" style="font-size: 11px">REVIEW QUEUE</span><span class="mut" style="font-size: 12px">sorted by referee score</span></div>
+        <div class="row" style="background: #2A2610"><span class="px" style="font-size: 13px; color: #FDDA24; min-width: 34px">84</span><div style="flex: 1; min-width: 0"><div style="font-weight: 700">CSV import fails above 250 rows</div><div class="mut" style="font-size: 12px">GBX7…Q2LM · mission · 2 files</div></div></div>
+        <div class="row"><span class="px" style="font-size: 13px; min-width: 34px">81</span><div style="flex: 1; min-width: 0"><div>Fee total missing on review</div><div class="mut" style="font-size: 12px">ayse.xlm · mission · 1 file</div></div></div>
+        <div class="row"><span class="px" style="font-size: 13px; min-width: 34px">77</span><div style="flex: 1; min-width: 0"><div>Idea: save recipient lists</div><div class="mut" style="font-size: 12px">mert.stellar · idea · ▲64</div></div></div>
+        <div class="row"><span class="px" style="font-size: 13px; color: #A9A6B8; min-width: 34px">41</span><div style="flex: 1; min-width: 0"><div>CSV upload crashes</div><div style="font-size: 12px; color: #FF8A8A">copy of #142</div></div></div>
+        <div class="row" style="border-bottom: 0"><span class="px" style="font-size: 13px; color: #A9A6B8; min-width: 34px">12</span><div style="flex: 1; min-width: 0"><div>"app good"</div><div style="font-size: 12px; color: #FF8A8A">no proof · off-mission</div></div></div>
+      </section>
+
+      <section class="maze" style="flex: 3 1 460px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 16px; border-color: #FDDA24">
+        <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap"><div><div class="mut" style="font-size: 12px">Mission 01 · CSV batch 200+</div><h2 style="margin: 6px 0 0; font-size: 20px">CSV import fails above 250 rows</h2></div><div class="px" style="font-size: 30px; color: #FDDA24">84</div></div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+          <div style="aspect-ratio: 16 / 10; border-radius: 8px; background: #1B1B2A; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #A9A6B8">invalid-file-error.png</div>
+          <div style="aspect-ratio: 16 / 10; border-radius: 8px; background: #1B1B2A; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #A9A6B8">▶ csv-freeze.mp4 · 0:42</div>
+        </div>
+        <div style="font-size: 14px; line-height: 1.6; color: #D9D6CC"><span class="px" style="font-size: 9px; color: #00C2CF">REFEREE SAYS ·</span> Reproducible on video. Same area as #142, but pins the limit at 250 rows. 22 similar reports grouped here.</div>
+        <div style="display: grid; grid-template-columns: 140px minmax(0, 1fr) 36px; gap: 10px 14px; align-items: center; font-size: 13px">
+          <span>Relevance</span><div class="bar"><div style="width: 92%"></div></div><span style="text-align: right">9.2</span>
+          <span>Reproducible</span><div class="bar"><div style="width: 88%"></div></div><span style="text-align: right">8.8</span>
+          <span>Proof</span><div class="bar"><div style="width: 90%"></div></div><span style="text-align: right">9.0</span>
+          <span>Originality</span><div class="bar"><div style="width: 66%"></div></div><span style="text-align: right">6.6</span>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; border-top: 1px solid #26263A; padding-top: 16px">
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #D9D6CC">Points<input value="252" style="width: 84px; background: #0A0A0F; border: 2px solid #34344A; border-radius: 8px; color: #F5F3EA; padding: 11px; font: inherit; font-size: 14px"></label>
+          <a class="btn" href="#" style="background: #FDDA24; color: #0A0A0F">CONFIRM</a>
+          <a class="btn" href="#" style="border: 2px solid #34344A; color: #F5F3EA">COPY</a>
+          <a class="btn" href="#" style="border: 2px solid #34344A; color: #FF8A8A">REJECT</a>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<div style="position:fixed;right:16px;bottom:16px;z-index:99;background:#14141C;border:2px solid #7A6FF0;border-radius:10px;padding:10px 12px;font:13px 'Atkinson Hyperlegible',sans-serif;display:flex;gap:10px;flex-wrap:wrap;max-width:90vw"><b style="color:#FDDA24">PROTOTYPE</b><a href="index.html" style="color:#F5F3EA">Landing</a><a href="play.html" style="color:#F5F3EA">Player</a><a href="mission.html" style="color:#F5F3EA">Mission</a><a href="squads.html" style="color:#F5F3EA">Squads</a><a href="console.html" style="color:#F5F3EA">Console</a><a href="builder.html" style="color:#F5F3EA">Builder</a></div>
+</body>
+</html>

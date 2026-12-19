@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playtest – test mission</title>
+<link rel="icon" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0F}
+a{color:#FDDA24;text-decoration:none}a:hover{color:#FFE873}
+.px{font-family:'Press Start 2P',monospace}
+.maze{border:4px double #7A6FF0;border-radius:14px}
+.mut{color:#A9A6B8}
+.tile{background:#14141C;border-radius:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;font-family:'Press Start 2P',monospace;font-size:11px;border-radius:6px}
+.f{display:flex;flex-direction:column;gap:8px;font-size:13px;color:#D9D6CC}
+.f input,.f textarea,.f select{background:#0A0A0F;border:2px solid #34344A;border-radius:8px;color:#F5F3EA;padding:12px;font:inherit;font-size:14px}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #0A0A0F; color: #F5F3EA; font-family: 'Atkinson Hyperlegible', sans-serif">
+  <header style="border-bottom: 1px solid #22222F">
+    <div style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 18px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px">
+      <a href="play.html" style="font-size: 14px; color: #A9A6B8">← Back to games</a>
+      <div class="px" style="display: flex; gap: 28px; font-size: 10px"><span>1UP <span style="color: #FDDA24">1,640</span></span><span>MISSION <span style="color: #00C2CF">≤300</span></span></div>
+    </div>
+  </header>
+
+  <main style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 32px 40px 56px; display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; gap: 18px; align-items: center; flex-wrap: wrap">
+      <img src="assets/logos/sendall.png" alt="sendall logo" style="width: 64px; height: 64px; border-radius: 12px; object-fit: cover">
+      <div style="flex: 1; min-width: 280px"><div class="px" style="font-size: 10px; color: #00C2CF">SENDALL · TEST MISSION 01</div><h1 class="px" style="margin: 12px 0 0; font-size: 22px; font-weight: 400; line-height: 1.45">CSV BATCH, 200+ RECIPIENTS</h1></div>
+      <a class="btn" href="#" style="border: 2px solid #F5F3EA; color: #F5F3EA">OPEN SENDALL ↗</a>
+    </div>
+
+    <section class="maze" style="padding: 22px 26px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between">
+      <div style="flex: 2 1 420px; display: flex; flex-direction: column; gap: 10px"><span class="px" style="font-size: 10px; color: #FDDA24">YOUR MISSION</span><div style="font-size: 15px; line-height: 1.6">Upload a CSV with at least 200 testnet addresses, run the batch and report where it breaks, slows down or confuses you.</div></div>
+      <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 10px; font-size: 13px"><span class="px" style="font-size: 10px; color: #FDDA24">PROOF NEEDED</span><span>☑ Screenshot</span><span>☑ Screen recording</span><span>☐ Tx hash (if a payment went through)</span></div>
+      <div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 10px; font-size: 13px"><span class="px" style="font-size: 10px; color: #FDDA24">SLOTS</span><span>18 of 40 left</span><span class="mut">Closes Dec 28</span></div>
+    </section>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+      <form class="tile" style="flex: 3 1 560px; min-width: 0; padding: 26px; display: flex; flex-direction: column; gap: 18px">
+        <h2 class="px" style="margin: 0; font-size: 13px; font-weight: 400">BUG REPORT</h2>
+        <label class="f">Title<input value="CSV import fails above 250 rows"></label>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+          <label class="f">Type<select><option>Bug</option><option>UX problem</option><option>Slow</option></select></label>
+          <label class="f">How bad?<select><option>Blocks the mission</option><option>Annoying</option><option>Minor</option></select></label>
+          <label class="f">Device / browser<input value="MacBook · Chrome 131"></label>
+        </div>
+        <label class="f">Steps to reproduce<textarea rows="4">1. Upload recipients.csv with 312 testnet addresses
+2. Click "Review batch"
+3. Page freezes ~8 s, then says "Invalid file"</textarea></label>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+          <label class="f">What should happen<textarea rows="2">All 312 rows load and I can review the batch.</textarea></label>
+          <label class="f">What happened<textarea rows="2">Freezes, then rejects the whole file.</textarea></label>
+        </div>
+        <div class="f">Proof
+          <div style="border: 2px dashed #7A6FF0; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; gap: 12px; flex-wrap: wrap">
+              <span style="display: flex; align-items: center; gap: 10px; background: #1B1B2A; border-radius: 8px; padding: 10px 12px; font-size: 13px; color: #F5F3EA"><span class="px" style="font-size: 9px; color: #00C2CF">IMG</span>invalid-file-error.png</span>
+              <span style="display: flex; align-items: center; gap: 10px; background: #1B1B2A; border-radius: 8px; padding: 10px 12px; font-size: 13px; color: #F5F3EA"><span class="px" style="font-size: 9px; color: #C9BFFF">VID</span>csv-freeze.mp4 · 0:42</span>
+            </div>
+            <div class="mut" style="font-size: 13px">Drop screenshots or a screen recording here, or <a href="#">browse</a>.</div>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap"><a class="btn" href="#" style="border: 2px solid #34344A; color: #F5F3EA">SAVE</a><a class="btn" href="play.html" style="background: #FDDA24; color: #0A0A0F">SUBMIT ▶</a></div>
+      </form>
+
+      <aside style="flex: 2 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+        <div class="maze" style="padding: 22px; display: flex; flex-direction: column; gap: 14px; border-color: #00C2CF">
+          <div style="display: flex; align-items: center; gap: 12px"><svg width="34" height="27" viewBox="0 0 10 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#00C2CF" d="M3 0h1v1h-1zM6 0h1v1h-1zM3 1h1v1h-1zM6 1h1v1h-1zM2 2h6v1h-6zM0 3h3v1h-3zM4 3h2v1h-2zM7 3h3v1h-3zM1 4h8v1h-8zM0 5h2v1h-2zM3 5h4v1h-4zM8 5h2v1h-2zM1 6h8v1h-8zM0 7h1v1h-1zM2 7h2v1h-2zM6 7h2v1h-2zM9 7h1v1h-1z"></path><path fill="#0A0A0F" d="M3 3h1v1h-1zM6 3h1v1h-1zM2 5h1v1h-1zM7 5h1v1h-1z"></path><path fill="#F5F3EA" d="M4 1h2v1h-2z"></path></svg><span class="px" style="font-size: 12px">REFEREE CHECK</span></div>
+          <div style="font-size: 14px; display: flex; gap: 10px"><span style="color: #FDDA24">✓</span>Steps are clear and in order</div>
+          <div style="font-size: 14px; display: flex; gap: 10px"><span style="color: #FDDA24">✓</span>Screenshot and recording attached</div>
+          <div style="font-size: 14px; display: flex; gap: 10px"><span style="color: #FDDA24">✓</span>On-mission: matches what sendall asked</div>
+          <div style="font-size: 14px; display: flex; gap: 10px; line-height: 1.5"><span style="color: #FF8A8A">!</span>68% like report #142. Say what's new, like the 250-row limit.</div>
+          <div style="border-top: 1px solid #26263A; padding-top: 14px; display: flex; justify-content: space-between; align-items: center"><span class="mut" style="font-size: 13px">Likely score</span><span class="px" style="font-size: 14px; color: #FDDA24">78–86</span></div>
+        </div>
+        <div class="tile" style="padding: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 13px; line-height: 1.55">
+          <span class="px" style="font-size: 10px">HOW YOU SCORE</span>
+          <span class="mut">The referee rates relevance, reproducibility, proof and originality. sendall confirms it. Score × 300 = your points. First clear report beats copies.</span>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+<div style="position:fixed;right:16px;bottom:16px;z-index:99;background:#14141C;border:2px solid #7A6FF0;border-radius:10px;padding:10px 12px;font:13px 'Atkinson Hyperlegible',sans-serif;display:flex;gap:10px;flex-wrap:wrap;max-width:90vw"><b style="color:#FDDA24">PROTOTYPE</b><a href="index.html" style="color:#F5F3EA">Landing</a><a href="play.html" style="color:#F5F3EA">Player</a><a href="mission.html" style="color:#F5F3EA">Mission</a><a href="squads.html" style="color:#F5F3EA">Squads</a><a href="console.html" style="color:#F5F3EA">Console</a><a href="builder.html" style="color:#F5F3EA">Builder</a></div>
+</body>
+</html>

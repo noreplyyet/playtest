@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playtest – squads and leaderboards</title>
+<link rel="icon" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0F}
+a{color:#FDDA24;text-decoration:none}a:hover{color:#FFE873}
+.px{font-family:'Press Start 2P',monospace}
+.maze{border:4px double #7A6FF0;border-radius:14px}
+.mut{color:#A9A6B8}
+.tile{background:#14141C;border-radius:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;font-family:'Press Start 2P',monospace;font-size:10px;border-radius:6px}
+.av{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Press Start 2P',monospace;font-size:11px;color:#0A0A0F;flex:none}
+.lr{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid #22222F;font-size:15px}
+.tab{padding:10px 14px;border-radius:6px;font-family:'Press Start 2P',monospace;font-size:10px;color:#D9D6CC;background:#14141C}
+.tab.on{background:#FDDA24;color:#0A0A0F}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #0A0A0F; color: #F5F3EA; font-family: 'Atkinson Hyperlegible', sans-serif">
+  <header style="border-bottom: 1px solid #22222F">
+    <div style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 18px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px">
+      <a href="play.html" style="font-size: 14px; color: #A9A6B8">← Back to games</a>
+      <div class="px" style="display: flex; gap: 28px; font-size: 10px; flex-wrap: wrap"><span>1UP <span style="color: #FDDA24">1,640</span></span><span>SQUAD <span style="color: #00C2CF">9,870</span></span><span>TÜRKİYE <span style="color: #C9BFFF">#3</span></span></div>
+    </div>
+  </header>
+
+  <main style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 32px 40px 56px; display: flex; flex-direction: column; gap: 32px">
+    <div><div class="px" style="font-size: 10px; color: #00C2CF">SEASON 01 · MULTIPLAYER</div><h1 class="px" style="margin: 14px 0 0; font-size: 24px; font-weight: 400; line-height: 1.4">SQUADS &amp; HIGH SCORES</h1></div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+      <section class="maze" style="flex: 3 1 520px; min-width: 0; padding: 26px; display: flex; flex-direction: column; gap: 20px; border-color: #00C2CF">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px">
+          <div><span class="px" style="font-size: 10px; color: #00C2CF">YOUR SQUAD</span><h2 class="px" style="margin: 12px 0 0; font-size: 18px; font-weight: 400">BUG BUSTERS IST</h2><div class="mut" style="font-size: 14px; margin-top: 8px">4 of 5 players · Türkiye</div></div>
+          <div style="text-align: right"><div class="px" style="font-size: 22px; color: #00C2CF">9,870</div><div class="mut" style="font-size: 13px; margin-top: 8px">Squad rank #7 of 312</div></div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+          <div class="tile" style="padding: 14px; display: flex; gap: 12px; align-items: center"><div class="av" style="background: #FDDA24">YO</div><div style="flex: 1"><div style="font-weight: 700">You</div><div class="mut" style="font-size: 13px">1,640 pts · 7 rounds</div></div></div>
+          <div class="tile" style="padding: 14px; display: flex; gap: 12px; align-items: center"><div class="av" style="background: #00C2CF">AY</div><div style="flex: 1"><div style="font-weight: 700">ayse.xlm</div><div class="mut" style="font-size: 13px">4,820 pts · MVP</div></div></div>
+          <div class="tile" style="padding: 14px; display: flex; gap: 12px; align-items: center"><div class="av" style="background: #C9BFFF">ME</div><div style="flex: 1"><div style="font-weight: 700">mert.stellar</div><div class="mut" style="font-size: 13px">2,910 pts</div></div></div>
+          <div class="tile" style="padding: 14px; display: flex; gap: 12px; align-items: center"><div class="av" style="background: #FF8A8A">DE</div><div style="flex: 1"><div style="font-weight: 700">deniz.xlm</div><div class="mut" style="font-size: 13px">500 pts · joined Dec 12</div></div></div>
+          <a href="#invite" class="tile" style="padding: 14px; display: flex; gap: 12px; align-items: center; border: 2px dashed #34344A; color: #D9D6CC"><div class="av" style="background: #22222F; color: #FDDA24">+</div><div style="flex: 1"><div style="font-weight: 700">Open slot</div><div style="font-size: 13px; color: #FDDA24">Invite a player</div></div></a>
+        </div>
+        <div style="background: #0E1A1C; border-radius: 10px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 14px"><span><span class="px" style="font-size: 9px; color: #00C2CF">SQUAD GOAL ·</span> Catch 10 bugs together this week</span><span style="display: flex; align-items: center; gap: 10px"><span style="width: 160px; height: 10px; background: #22222F; display: block"><span style="width: 70%; height: 10px; background: #00C2CF; display: block"></span></span><span class="px" style="font-size: 10px">7/10</span></span></div>
+        <div class="mut" style="font-size: 13px">Top 10 squads split a $1,000 squad bonus at season end, on top of everyone's own points.</div>
+      </section>
+
+      <section id="invite" class="tile" style="flex: 2 1 340px; min-width: 0; padding: 26px; display: flex; flex-direction: column; gap: 18px; border: 2px solid #FDDA24">
+        <span class="px" style="font-size: 10px; color: #FDDA24">INVITE &amp; EARN AS CAPTAIN</span>
+        <div style="font-size: 18px; font-weight: 700; line-height: 1.4">You both get +100 when they finish their first quest. Then you earn 10% of every point they score.</div>
+        <div class="mut" style="font-size: 14px; line-height: 1.5">Your 10% comes from the pool, not from them. Sign-ups alone earn nothing, so fake accounts don't pay.</div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; text-align: center">
+          <div style="background: #0A0A0F; border-radius: 8px; padding: 12px 6px"><div class="px" style="font-size: 13px; color: #FDDA24">+50</div><div class="mut" style="font-size: 12px; margin-top: 6px">captain pts</div></div>
+          <div style="background: #0A0A0F; border-radius: 8px; padding: 12px 6px"><div class="px" style="font-size: 13px">1</div><div class="mut" style="font-size: 12px; margin-top: 6px">active invites</div></div>
+          <div style="background: #0A0A0F; border-radius: 8px; padding: 12px 6px"><div class="px" style="font-size: 13px; color: #00C2CF">500</div><div class="mut" style="font-size: 12px; margin-top: 6px">their pts</div></div>
+        </div>
+        <label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #D9D6CC">Your invite link<input value="playtest.gg/join/BUGBUSTERS-7Q2L" style="background: #0A0A0F; border: 2px solid #34344A; border-radius: 8px; color: #F5F3EA; padding: 12px; font: inherit; font-size: 14px"></label>
+        <a class="btn" href="#" style="background: #FDDA24; color: #0A0A0F">COPY LINK</a>
+        <div style="border-top: 1px solid #26263A; padding-top: 14px; display: flex; flex-direction: column; gap: 12px; font-size: 14px">
+          <div style="display: flex; justify-content: space-between"><span>deniz.xlm</span><span style="color: #FDDA24">+100 ✓ · +50 (10%)</span></div>
+          <div style="display: flex; justify-content: space-between"><span>GC2P…7HTA</span><span class="mut">joined · no quest yet</span></div>
+          <div style="display: flex; justify-content: space-between"><span>Ambassadors</span><span class="mut">earn 10% from 2 levels down</span></div>
+        </div>
+      </section>
+    </div>
+
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px">
+        <h2 class="px" style="margin: 0; font-size: 14px; font-weight: 400">HIGH SCORES</h2>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap"><span class="tab">PLAYERS</span><span class="tab">SQUADS</span><span class="tab on">COUNTRIES</span><span class="tab">FRIENDS</span></div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+        <div class="tile" style="flex: 3 1 520px; min-width: 0; overflow: hidden">
+          <div class="lr"><span class="px" style="font-size: 12px; color: #FDDA24; width: 42px">1ST</span><span style="flex: 1; font-weight: 700">Nigeria</span><span class="mut" style="font-size: 13px; width: 110px">612 players</span><span class="px" style="font-size: 11px; width: 90px; text-align: right">184,200</span></div>
+          <div class="lr"><span class="px" style="font-size: 12px; width: 42px">2ND</span><span style="flex: 1; font-weight: 700">Argentina</span><span class="mut" style="font-size: 13px; width: 110px">488 players</span><span class="px" style="font-size: 11px; width: 90px; text-align: right">151,060</span></div>
+          <div class="lr" style="background: #2A2610"><span class="px" style="font-size: 12px; color: #FDDA24; width: 42px">3RD</span><span style="flex: 1; font-weight: 700">Türkiye <span class="mut" style="font-weight: 400; font-size: 13px">· your country</span></span><span class="mut" style="font-size: 13px; width: 110px">402 players</span><span class="px" style="font-size: 11px; width: 90px; text-align: right; color: #FDDA24">139,880</span></div>
+          <div class="lr"><span class="px" style="font-size: 12px; width: 42px">4TH</span><span style="flex: 1; font-weight: 700">Brazil</span><span class="mut" style="font-size: 13px; width: 110px">355 players</span><span class="px" style="font-size: 11px; width: 90px; text-align: right">121,400</span></div>
+          <div class="lr" style="border-bottom: 0"><span class="px" style="font-size: 12px; width: 42px">5TH</span><span style="flex: 1; font-weight: 700">Philippines</span><span class="mut" style="font-size: 13px; width: 110px">290 players</span><span class="px" style="font-size: 11px; width: 90px; text-align: right">98,750</span></div>
+        </div>
+        <aside class="maze" style="flex: 2 1 320px; min-width: 0; padding: 22px; display: flex; flex-direction: column; gap: 14px; border-color: #C9BFFF">
+          <span class="px" style="font-size: 10px; color: #C9BFFF">TÜRKİYE IS 11,320 PTS FROM #2</span>
+          <div style="font-size: 15px; line-height: 1.55">Top 3 countries unlock a local meetup and a community bonus for their Stellar ambassador's next event.</div>
+          <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+            <div style="display: flex; justify-content: space-between"><span>Top squad in Türkiye</span><span style="font-weight: 700">Lumen Lads · 14,200</span></div>
+            <div style="display: flex; justify-content: space-between"><span>Top player in Türkiye</span><span style="font-weight: 700">ayse.xlm · 4,820</span></div>
+            <div style="display: flex; justify-content: space-between"><span>Your share of Türkiye's score</span><span style="font-weight: 700; color: #FDDA24">1.2%</span></div>
+          </div>
+          <a class="btn" href="play.html" style="border: 2px solid #C9BFFF; color: #F5F3EA">PLAY FOR TÜRKİYE ▶</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+</div>
+<div style="position:fixed;right:16px;bottom:16px;z-index:99;background:#14141C;border:2px solid #7A6FF0;border-radius:10px;padding:10px 12px;font:13px 'Atkinson Hyperlegible',sans-serif;display:flex;gap:10px;flex-wrap:wrap;max-width:90vw"><b style="color:#FDDA24">PROTOTYPE</b><a href="index.html" style="color:#F5F3EA">Landing</a><a href="play.html" style="color:#F5F3EA">Player</a><a href="mission.html" style="color:#F5F3EA">Mission</a><a href="squads.html" style="color:#F5F3EA">Squads</a><a href="console.html" style="color:#F5F3EA">Console</a><a href="builder.html" style="color:#F5F3EA">Builder</a></div>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playtest – quest builder and bonus pool</title>
+<link rel="icon" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0F}
+a{color:#FDDA24;text-decoration:none}a:hover{color:#FFE873}
+.px{font-family:'Press Start 2P',monospace}
+.maze{border:4px double #7A6FF0;border-radius:14px}
+.mut{color:#A9A6B8}
+.tile{background:#14141C;border-radius:12px}
+.nav a{display:flex;align-items:center;gap:10px;padding:12px;border-radius:8px;color:#D9D6CC;font-size:14px}
+.nav a.on{background:#2A2610;color:#FDDA24;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;font-family:'Press Start 2P',monospace;font-size:10px;border-radius:6px}
+.f{display:flex;flex-direction:column;gap:8px;font-size:13px;color:#D9D6CC}
+.f input,.f select{background:#0A0A0F;border:2px solid #34344A;border-radius:8px;color:#F5F3EA;padding:12px;font:inherit;font-size:14px}
+.chip{padding:10px 14px;border-radius:8px;border:2px solid #34344A;font-size:14px;color:#D9D6CC}
+.chip.on{border-color:#FDDA24;background:#2A2610;color:#FDDA24;font-weight:700}
+.mode{flex:1 1 200px;padding:16px;border-radius:10px;border:2px solid #34344A;display:flex;flex-direction:column;gap:8px}
+.mode.on{border-color:#FDDA24;background:#2A2610}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #0A0A0F; color: #F5F3EA; font-family: 'Atkinson Hyperlegible', sans-serif; display: flex; flex-wrap: wrap">
+  <nav class="nav" style="flex: 1 1 230px; box-sizing: border-box; padding: 24px 16px; border-right: 4px double #7A6FF0; display: flex; flex-direction: column; gap: 4px">
+    <a href="index.html" style="padding: 0 12px 6px; display: flex; gap: 10px; align-items: center"><svg width="24" height="24" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#FDDA24" d="M4 0h2v1h-2zM4 1h2v1h-2zM3 2h4v1h-4zM0 3h10v1h-10zM1 4h2v1h-2zM4 4h2v1h-2zM7 4h2v1h-2zM2 5h6v1h-6zM2 6h2v1h-2zM6 6h2v1h-2zM1 7h3v1h-3zM6 7h3v1h-3zM1 8h2v1h-2zM7 8h2v1h-2zM0 9h1v1h-1zM9 9h1v1h-1z"></path><path fill="#0A0A0F" d="M3 4h1v1h-1zM6 4h1v1h-1z"></path><path fill="#F5F3EA" d="M4 6h2v1h-2z"></path></svg><span class="px" style="font-size: 12px; color: #F5F3EA">PLAYTEST</span></a>
+    <span class="px" style="font-size: 8px; color: #00C2CF; padding: 0 12px 18px">PROJECT CONSOLE</span>
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 12px 18px; font-weight: 700"><img src="assets/logos/sendall.png" alt="sendall logo" style="width: 30px; height: 30px; border-radius: 8px; object-fit: cover">sendall</div>
+    <a href="console.html">Overview</a>
+    <a href="console.html">Review queue</a>
+    <a class="on" href="builder.html">Missions &amp; quests</a>
+    <a href="#pool">Bonus pool</a>
+    <a href="console.html">Ideas board</a>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 30px 40px 52px; display: flex; flex-direction: column; gap: 28px; max-width: 1220px">
+    <div><div class="px" style="font-size: 10px; color: #00C2CF">NO CODE NEEDED</div><h1 class="px" style="margin: 14px 0 0; font-size: 24px; font-weight: 400">BUILD A QUEST</h1></div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+      <section class="tile" style="flex: 3 1 520px; min-width: 0; padding: 26px; display: flex; flex-direction: column; gap: 22px">
+        <div style="display: flex; flex-direction: column; gap: 10px"><span class="px" style="font-size: 10px; color: #FDDA24">1 · WHERE</span>
+          <label class="f">Contract address<input value="CBQ7…4XMZ · sendall batch contract"></label>
+          <div class="mut" style="font-size: 13px">✓ Verified on Stellar mainnet · 3 functions found</div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px"><span class="px" style="font-size: 10px; color: #FDDA24">2 · WHAT COUNTS</span>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap"><span class="chip on">send_batch</span><span class="chip">add_recipient_list</span><span class="chip">schedule_batch</span></div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px">
+            <label class="f">Minimum recipients<input value="2"></label>
+            <label class="f">Minimum amount<input value="5 XLM"></label>
+            <label class="f">Network<select><option>Mainnet</option><option>Testnet</option></select></label>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px"><span class="px" style="font-size: 10px; color: #FDDA24">3 · HOW IT REWARDS</span>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap"><span class="chip">Once</span><span class="chip on">Every active week</span><span class="chip">Per action</span></div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px">
+            <label class="f">Points per active week<input value="150"></label>
+            <label class="f">Max weeks per player<input value="4"></label>
+          </div>
+          <div style="background: #0E1A1C; border-radius: 8px; padding: 12px 14px; font-size: 14px; color: #D9D6CC">Doing it 10 times in one week still counts as one week. This rewards people who come back.</div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap"><a class="btn" href="#" style="border: 2px solid #34344A; color: #F5F3EA">TEST ON A WALLET</a><a class="btn" href="#" style="background: #FDDA24; color: #0A0A0F">PUBLISH QUEST</a></div>
+      </section>
+
+      <aside style="flex: 2 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+        <span class="mut" style="font-size: 13px">Preview: how players see it</span>
+        <div class="maze" style="padding: 20px; display: flex; flex-direction: column; gap: 12px; border-color: #FDDA24">
+          <div style="display: flex; gap: 12px; align-items: center"><img src="assets/logos/sendall.png" alt="sendall logo" style="width: 40px; height: 40px; border-radius: 8px; object-fit: cover"><div style="font-weight: 700">sendall</div></div>
+          <div style="font-size: 16px; font-weight: 700">▣ Send a batch in 4 different weeks</div>
+          <div class="mut" style="font-size: 13px">2+ recipients · 5 XLM or more · mainnet</div>
+          <div style="display: flex; gap: 6px"><span style="flex: 1; height: 10px; background: #FDDA24"></span><span style="flex: 1; height: 10px; background: #26263A"></span><span style="flex: 1; height: 10px; background: #26263A"></span><span style="flex: 1; height: 10px; background: #26263A"></span></div>
+          <div class="px" style="font-size: 11px; color: #FDDA24">+150 / WEEK · UP TO +600</div>
+        </div>
+      </aside>
+    </div>
+
+    <section id="pool" class="maze" style="padding: 26px; display: flex; flex-direction: column; gap: 20px; border-color: #00C2CF">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px"><div><span class="px" style="font-size: 10px; color: #00C2CF">OPTIONAL</span><h2 class="px" style="margin: 12px 0 0; font-size: 16px; font-weight: 400">YOUR BONUS POOL</h2></div><span class="mut" style="font-size: 14px">Paid on top of the shared season pool</span></div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px">
+        <label class="f">Amount<input value="2,000"></label>
+        <label class="f">Token<select><option>USDC</option><option>XLM</option><option>Your token</option></select></label>
+        <label class="f">Goes to<select><option>Missions &amp; quests</option><option>Missions only</option><option>Ideas only</option></select></label>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 13px; color: #D9D6CC">How to split it</span>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap">
+          <div class="mode on"><span class="px" style="font-size: 10px; color: #FDDA24">POOL</span><span style="font-size: 14px; line-height: 1.5">Split by everyone's share of points on your app.</span></div>
+          <div class="mode"><span class="px" style="font-size: 10px">TOP 10</span><span style="font-size: 14px; line-height: 1.5" class="mut">Only the top 10 players on your app get paid.</span></div>
+          <div class="mode"><span class="px" style="font-size: 10px">FIXED</span><span style="font-size: 14px; line-height: 1.5" class="mut">A set amount per confirmed report, until it runs out.</span></div>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-top: 1px solid #26263A; padding-top: 16px">
+        <span style="font-size: 14px; color: #D9D6CC">Funds sit in a Soroban contract. Players claim straight to their wallet. Unused funds return to you.</span>
+        <a class="btn" href="#" style="background: #00C2CF; color: #0A0A0F">FUND BONUS POOL</a>
+      </div>
+    </section>
+  </main>
+</div>
+<div style="position:fixed;right:16px;bottom:16px;z-index:99;background:#14141C;border:2px solid #7A6FF0;border-radius:10px;padding:10px 12px;font:13px 'Atkinson Hyperlegible',sans-serif;display:flex;gap:10px;flex-wrap:wrap;max-width:90vw"><b style="color:#FDDA24">PROTOTYPE</b><a href="index.html" style="color:#F5F3EA">Landing</a><a href="play.html" style="color:#F5F3EA">Player</a><a href="mission.html" style="color:#F5F3EA">Mission</a><a href="squads.html" style="color:#F5F3EA">Squads</a><a href="console.html" style="color:#F5F3EA">Console</a><a href="builder.html" style="color:#F5F3EA">Builder</a></div>
+</body>
+</html>

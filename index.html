@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playtest – landing page</title>
+<link rel="icon" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0F}
+a{color:#FDDA24;text-decoration:none}a:hover{color:#FFE873}
+.px{font-family:'Press Start 2P',monospace;letter-spacing:0}
+.maze{border:4px double #7A6FF0;border-radius:14px}
+.mut{color:#A9A6B8}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;font-family:'Press Start 2P',monospace;font-size:13px;border-radius:6px}
+.dots{display:flex;gap:14px;align-items:center}.dots i{width:6px;height:6px;background:#F5F3EA;display:block}
+.dots.run i{animation:eat 3s steps(1) infinite}
+.dots.run i:nth-child(2){animation-delay:.35s}.dots.run i:nth-child(3){animation-delay:.7s}.dots.run i:nth-child(4){animation-delay:1.05s}.dots.run i:nth-child(5){animation-delay:1.4s}.dots.run i:nth-child(6){animation-delay:1.75s}.dots.run i:nth-child(7){animation-delay:2.1s}
+@keyframes eat{0%,8%{opacity:1}10%,88%{opacity:0}90%,100%{opacity:1}}
+.a-star{animation:bob .5s steps(2) infinite}@keyframes bob{50%{transform:translateY(-4px)}}
+.a-bug{animation:wig .8s steps(2) infinite}@keyframes wig{50%{transform:translateX(-5px)}}
+.a-ready{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.dots.run i,.a-star,.a-bug,.a-ready{animation:none}}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #0A0A0F; color: #F5F3EA; font-family: 'Atkinson Hyperlegible', sans-serif">
+<div style="background: #FDDA24; color: #0A0A0F"><div style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 10px 40px; display: flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 14px; font-weight: 700"><span>Building on Stellar? List your app or add a bonus pool for next season.</span><a href="#teams" class="px" style="font-size: 10px; color: #0A0A0F; border: 2px solid #0A0A0F; padding: 8px 12px; border-radius: 6px">REQUEST A SPOT →</a></div></div>
+  <div style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 0 40px 64px; display: flex; flex-direction: column; gap: 72px">
+
+    <header style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding-top: 28px">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <svg width="36" height="36" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#FDDA24" d="M4 0h2v1h-2zM4 1h2v1h-2zM3 2h4v1h-4zM0 3h10v1h-10zM1 4h2v1h-2zM4 4h2v1h-2zM7 4h2v1h-2zM2 5h6v1h-6zM2 6h2v1h-2zM6 6h2v1h-2zM1 7h3v1h-3zM6 7h3v1h-3zM1 8h2v1h-2zM7 8h2v1h-2zM0 9h1v1h-1zM9 9h1v1h-1z"></path><path fill="#0A0A0F" d="M3 4h1v1h-1zM6 4h1v1h-1z"></path><path fill="#F5F3EA" d="M4 6h2v1h-2z"></path></svg>
+        <span class="px" style="font-size: 18px; color: #FDDA24">PLAYTEST</span>
+        <span class="px" style="font-size: 9px; color: #0A0A0F; background: #F5F3EA; padding: 5px 7px; border-radius: 4px">ON STELLAR</span>
+      </div>
+      <nav style="display: flex; gap: 28px; flex-wrap: wrap; font-size: 14px">
+        <a href="#how" style="color: #F5F3EA">How it works</a>
+        <a href="#games" style="color: #F5F3EA">This season</a>
+        <a href="#teams" style="color: #F5F3EA">For teams</a>
+        <a href="play.html">Press start →</a>
+      </nav>
+    </header>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+      <div style="flex: 3 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+        <div class="px" style="font-size: 11px; color: #00C2CF">SEASON 01 · DECEMBER · $10,000 POOL</div>
+        <h1 class="px" style="margin: 0; font-size: 44px; line-height: 1.35; font-weight: 400">PLAY.<br>TEST.<br><span style="color: #FDDA24">GET PAID.</span></h1>
+        <p style="margin: 0; font-size: 18px; line-height: 1.6; max-width: 560px; color: #D9D6CC">Try new apps built on Stellar, find what's broken, tell the team what to fix. Every real action scores points, and the season pool is split by score.</p>
+        <div style="display: flex; gap: 14px; flex-wrap: wrap">
+          <a class="btn" href="play.html" style="background: #FDDA24; color: #0A0A0F">▶ PRESS START</a>
+          <a class="btn" href="#teams" style="border: 2px solid #F5F3EA; color: #F5F3EA">LIST YOUR APP</a>
+        </div>
+        <div class="mut" style="font-size: 13px">Connect a Stellar wallet to play. No deposit needed.</div>
+      </div>
+
+      <div class="maze" style="flex: 2 1 380px; min-width: 0; box-sizing: border-box; padding: 28px; background: #0E0E16; display: flex; flex-direction: column; gap: 22px">
+        <div style="display: flex; justify-content: space-between" class="px"><span style="font-size: 10px">1UP <span style="color: #FDDA24">1,640</span></span><span style="font-size: 10px">HI <span style="color: #FDDA24">4,820</span></span></div>
+        <div style="display: flex; align-items: center; gap: 14px; padding: 20px 0">
+          <svg class="a-star" width="44" height="44" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#FDDA24" d="M4 0h2v1h-2zM4 1h2v1h-2zM3 2h4v1h-4zM0 3h10v1h-10zM1 4h2v1h-2zM4 4h2v1h-2zM7 4h2v1h-2zM2 5h6v1h-6zM2 6h2v1h-2zM6 6h2v1h-2zM1 7h3v1h-3zM6 7h3v1h-3zM1 8h2v1h-2zM7 8h2v1h-2zM0 9h1v1h-1zM9 9h1v1h-1z"></path><path fill="#0A0A0F" d="M3 4h1v1h-1zM6 4h1v1h-1z"></path><path fill="#F5F3EA" d="M4 6h2v1h-2z"></path></svg>
+          <div class="dots run" style="flex: 1; justify-content: space-between"><i></i><i></i><i></i><i style="width: 12px; height: 12px; background: #FDDA24"></i><i></i><i></i><i></i></div>
+          <svg class="a-bug" width="40" height="32" viewBox="0 0 10 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#FF6B6B" d="M3 0h1v1h-1zM6 0h1v1h-1zM3 1h1v1h-1zM6 1h1v1h-1zM2 2h6v1h-6zM0 3h3v1h-3zM4 3h2v1h-2zM7 3h3v1h-3zM1 4h8v1h-8zM0 5h2v1h-2zM3 5h4v1h-4zM8 5h2v1h-2zM1 6h8v1h-8zM0 7h1v1h-1zM2 7h2v1h-2zM6 7h2v1h-2zM9 7h1v1h-1z"></path><path fill="#0A0A0F" d="M3 3h1v1h-1zM6 3h1v1h-1zM2 5h1v1h-1zM7 5h1v1h-1z"></path><path fill="#F5F3EA" d="M4 1h2v1h-2z"></path></svg>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; text-align: center">
+          <div style="background: #17172A; border-radius: 8px; padding: 14px 6px"><div class="px" style="font-size: 16px; color: #FDDA24">2,418</div><div class="mut" style="font-size: 12px; margin-top: 8px">players</div></div>
+          <div style="background: #17172A; border-radius: 8px; padding: 14px 6px"><div class="px" style="font-size: 16px; color: #00C2CF">146</div><div class="mut" style="font-size: 12px; margin-top: 8px">bugs caught</div></div>
+          <div style="background: #17172A; border-radius: 8px; padding: 14px 6px"><div class="px" style="font-size: 16px; color: #C9BFFF">4</div><div class="mut" style="font-size: 12px; margin-top: 8px">apps live</div></div>
+        </div>
+        <div class="px a-ready" style="font-size: 11px; text-align: center; color: #FDDA24">READY!</div>
+      </div>
+    </section>
+
+    <section id="how" style="display: flex; flex-direction: column; gap: 24px">
+      <h2 class="px" style="margin: 0; font-size: 20px; font-weight: 400">HOW TO PLAY</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
+        <div class="maze" style="padding: 26px; display: flex; flex-direction: column; gap: 14px; border-color: #FDDA24">
+          <span class="px" style="font-size: 10px; color: #FDDA24">LEVEL 1 · USE</span>
+          <div style="font-size: 20px; font-weight: 700">Use the app for real</div>
+          <div class="mut" style="font-size: 15px; line-height: 1.55">Send, swap, bid, pay. Checked on-chain automatically. Coming back a week later scores the most.</div>
+          <div class="px" style="font-size: 10px">+50 → +150</div>
+        </div>
+        <div class="maze" style="padding: 26px; display: flex; flex-direction: column; gap: 14px; border-color: #00C2CF">
+          <span class="px" style="font-size: 10px; color: #00C2CF">LEVEL 2 · TEST</span>
+          <div style="font-size: 20px; font-weight: 700">Run the team's test missions</div>
+          <div class="mut" style="font-size: 15px; line-height: 1.55">Follow the steps, catch the bug, attach screenshots or a screen recording. Like opening an issue, but it pays.</div>
+          <div class="px" style="font-size: 10px">UP TO +300</div>
+        </div>
+        <div class="maze" style="padding: 26px; display: flex; flex-direction: column; gap: 14px; border-color: #C9BFFF">
+          <span class="px" style="font-size: 10px; color: #C9BFFF">LEVEL 3 · IDEAS</span>
+          <div style="font-size: 20px; font-weight: 700">Tell them what to build next</div>
+          <div class="mut" style="font-size: 15px; line-height: 1.55">Post ideas and reviews, upvote the good ones. Ideas the team picks up score extra.</div>
+          <div class="px" style="font-size: 10px">UP TO +80</div>
+        </div>
+      </div>
+      <div style="background: #14141C; border-radius: 10px; padding: 18px 22px; font-size: 15px; line-height: 1.6; color: #D9D6CC"><span class="px" style="font-size: 10px; color: #FDDA24">REFEREE ·</span> An AI referee scores every report for relevance, proof and originality. The app's team confirms it before points count. Copies and spam score low, and nobody can take more than 2% of the pool.</div>
+    </section>
+
+    <section id="games" style="display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px"><h2 class="px" style="margin: 0; font-size: 20px; font-weight: 400">NOW PLAYING</h2><span class="mut" style="font-size: 14px">Season 01 · 13 days left</span></div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px">
+        <a href="play.html" style="background: #14141C; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px; color: #F5F3EA; border-top: 6px solid #FDDA24"><img src="assets/logos/sendall.png" alt="sendall logo" style="width: 52px; height: 52px; border-radius: 10px; object-fit: cover"><div><div style="font-size: 18px; font-weight: 700">sendall</div><div class="mut" style="font-size: 13px">Bulk payments</div></div><span class="px" style="font-size: 9px; color: #FDDA24">3 QUESTS · 2 MISSIONS</span></a>
+        <a href="play.html" style="background: #14141C; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px; color: #F5F3EA; border-top: 6px solid #00C2CF"><img src="assets/logos/zarf.png" alt="Zarf logo" style="width: 52px; height: 52px; border-radius: 10px; object-fit: cover"><div><div style="font-size: 18px; font-weight: 700">Zarf</div><div class="mut" style="font-size: 13px">USDC to any email</div></div><span class="px" style="font-size: 9px; color: #00C2CF">2 QUESTS · 3 MISSIONS</span></a>
+        <a href="play.html" style="background: #14141C; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px; color: #F5F3EA; border-top: 6px solid #C9BFFF"><img src="assets/logos/koul.png" alt="Koul logo" style="width: 52px; height: 52px; border-radius: 10px; object-fit: cover"><div><div style="font-size: 18px; font-weight: 700">Koul</div><div class="mut" style="font-size: 13px">DeFi automation</div></div><span class="px" style="font-size: 9px; color: #C9BFFF">4 MISSIONS</span></a>
+        <a href="play.html" style="background: #14141C; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px; color: #F5F3EA; border-top: 6px solid #FF6B6B"><img src="assets/logos/subrosa.png" alt="Sub Rosa logo" style="width: 52px; height: 52px; border-radius: 10px; object-fit: cover"><div><div style="font-size: 18px; font-weight: 700">Sub Rosa</div><div class="mut" style="font-size: 13px">Sealed auctions</div></div><span class="px" style="font-size: 9px; color: #FF8A8A">2 QUESTS · 1 MISSION</span></a>
+      </div>
+    </section>
+
+    <section id="teams" class="maze" style="padding: 36px; display: flex; flex-direction: column; gap: 28px; border-color: #FDDA24">
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end">
+        <div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px"><span class="px" style="font-size: 10px; color: #00C2CF">FOR TEAMS BUILDING ON STELLAR</span><h2 class="px" style="margin: 0; font-size: 22px; font-weight: 400; line-height: 1.45">PUT YOUR APP IN THE ARCADE</h2><div style="font-size: 16px; line-height: 1.6; color: #D9D6CC">Get your first real users, ranked bug reports with video, and retention numbers for your next grant application.</div></div>
+        <span class="mut" style="font-size: 14px">Next season starts Jan 1 · 6 spots left</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+        <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 16px">
+          <div style="background: #14141C; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><span class="px" style="font-size: 10px; color: #FDDA24">OPTION 1 · LIST YOUR APP</span><div style="font-size: 15px; line-height: 1.55">Free. Your app joins the season and players earn from the shared pool.</div></div>
+          <div style="background: #14141C; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 8px; border: 2px solid #FDDA24"><span class="px" style="font-size: 10px; color: #FDDA24">OPTION 2 · ADD A BONUS POOL</span><div style="font-size: 15px; line-height: 1.55">Put in your own reward (USDC, your token or perks) on top. Your missions pay more, so you get more and better testers.</div></div>
+        </div>
+        <form style="flex: 2 1 460px; min-width: 0; background: #14141C; border-radius: 12px; padding: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+          <label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #D9D6CC">Project name<input placeholder="e.g. sendall" style="background: #0A0A0F; border: 2px solid #34344A; border-radius: 8px; color: #F5F3EA; padding: 12px; font: inherit; font-size: 14px"></label>
+          <label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #D9D6CC">App link<input placeholder="https://" style="background: #0A0A0F; border: 2px solid #34344A; border-radius: 8px; color: #F5F3EA; padding: 12px; font: inherit; font-size: 14px"></label>
+          <label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #D9D6CC">Contact (email or Telegram)<input placeholder="you@team.xyz" style="background: #0A0A0F; border: 2px solid #34344A; border-radius: 8px; color: #F5F3EA; padding: 12px; font: inherit; font-size: 14px"></label>
+          <label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #D9D6CC">Bonus pool (optional)<select style="background: #0A0A0F; border: 2px solid #34344A; border-radius: 8px; color: #F5F3EA; padding: 12px; font: inherit; font-size: 14px"><option>No bonus, just list my app</option><option>Up to $1,000</option><option>$1,000 – $5,000</option><option>$5,000+</option><option>Token or perks</option></select></label>
+          <div style="grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px"><span class="mut" style="font-size: 13px">Mainnet apps only. We reply within 3 days.</span><a class="btn" href="#" style="background: #FDDA24; color: #0A0A0F">REQUEST A SPOT ▶</a></div>
+        </form>
+      </div>
+    </section>
+
+    <footer style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; border-top: 1px solid #26263A; padding-top: 24px" class="mut"><span>Playtest · a Stellar ecosystem program</span><span class="px" style="font-size: 9px">GAME OVER IS NOT AN OPTION</span></footer>
+  </div>
+</div>
+<div style="position:fixed;right:16px;bottom:16px;z-index:99;background:#14141C;border:2px solid #7A6FF0;border-radius:10px;padding:10px 12px;font:13px 'Atkinson Hyperlegible',sans-serif;display:flex;gap:10px;flex-wrap:wrap;max-width:90vw"><b style="color:#FDDA24">PROTOTYPE</b><a href="index.html" style="color:#F5F3EA">Landing</a><a href="play.html" style="color:#F5F3EA">Player</a><a href="mission.html" style="color:#F5F3EA">Mission</a><a href="squads.html" style="color:#F5F3EA">Squads</a><a href="console.html" style="color:#F5F3EA">Console</a><a href="builder.html" style="color:#F5F3EA">Builder</a></div>
+</body>
+</html>
