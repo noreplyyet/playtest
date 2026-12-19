@@ -16,7 +16,7 @@ npx serve .
 python3 -m http.server 8000
 ```
 
-A small **PROTOTYPE** bar in the bottom-right corner jumps between screens.
+A small **Screens** menu in the bottom-right corner jumps between screens.
 
 | Screen | File | Who |
 |---|---|---|

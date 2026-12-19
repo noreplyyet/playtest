@@ -7,119 +7,66 @@
 <link rel="icon" href="assets/favicon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#0A0A0F}
-a{color:#FDDA24;text-decoration:none}a:hover{color:#FFE873}
-.px{font-family:'Press Start 2P',monospace}
-.maze{border:4px double #7A6FF0;border-radius:14px}
-.mut{color:#A9A6B8}
-.tile{background:#14141C;border-radius:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;font-family:'Press Start 2P',monospace;font-size:11px;border-radius:6px}
-.dot{width:10px;height:10px;background:#3A3A55;display:block}.dot.on{background:#FDDA24}
-td{padding:12px 14px;font-size:14px;border-bottom:1px solid #22222F;white-space:nowrap}
+body{margin:0;background:#121218}
+a{color:#F5D33F;text-decoration:none}a:hover{color:#FFE680}
+.px{font-family:'Press Start 2P',monospace;font-weight:400}
+.mut{color:#9C99A8}
+.num{font-variant-numeric:tabular-nums}
+.maze{border:4px double #6F66D8;border-radius:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:10px;font-weight:700;font-size:16px}
+.row{display:flex;gap:16px;align-items:center;padding:16px 18px;border-radius:14px;background:#1A1A22;color:#E8E6DF}
+.row:hover{background:#20202A;color:#E8E6DF}
+.lr{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #24242E;font-size:15px}
 </style>
 </head>
 <body>
-<div style="min-height: 100vh; background: #0A0A0F; color: #F5F3EA; font-family: 'Atkinson Hyperlegible', sans-serif">
-  <header style="border-bottom: 1px solid #22222F">
-    <div style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 18px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px">
-      <a href="index.html" style="display: flex; align-items: center; gap: 10px"><svg width="28" height="28" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#FDDA24" d="M4 0h2v1h-2zM4 1h2v1h-2zM3 2h4v1h-4zM0 3h10v1h-10zM1 4h2v1h-2zM4 4h2v1h-2zM7 4h2v1h-2zM2 5h6v1h-6zM2 6h2v1h-2zM6 6h2v1h-2zM1 7h3v1h-3zM6 7h3v1h-3zM1 8h2v1h-2zM7 8h2v1h-2zM0 9h1v1h-1zM9 9h1v1h-1z"></path><path fill="#0A0A0F" d="M3 4h1v1h-1zM6 4h1v1h-1z"></path><path fill="#F5F3EA" d="M4 6h2v1h-2z"></path></svg><span class="px" style="font-size: 14px">PLAYTEST</span></a>
-      <div class="px" style="display: flex; gap: 28px; font-size: 10px; flex-wrap: wrap">
-        <span>1UP <span style="color: #FDDA24">1,640</span></span>
-        <span>HIGH SCORE <span style="color: #FDDA24">4,820</span></span>
-        <span>POOL <span style="color: #00C2CF">$10,000</span></span>
-        <span>STREAK <span style="color: #C9BFFF">×1.3</span></span>
+<div style="min-height: 100vh; background: #121218; color: #E8E6DF; font-family: 'Atkinson Hyperlegible', sans-serif">
+  <header style="border-bottom: 1px solid #24242E">
+    <div style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px">
+      <div style="display: flex; align-items: center; gap: 32px; flex-wrap: wrap">
+        <a href="index.html" style="display: flex; align-items: center; gap: 10px"><svg width="24" height="24" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#F5D33F" d="M4 0h2v1h-2zM4 1h2v1h-2zM3 2h4v1h-4zM0 3h10v1h-10zM1 4h2v1h-2zM4 4h2v1h-2zM7 4h2v1h-2zM2 5h6v1h-6zM2 6h2v1h-2zM6 6h2v1h-2zM1 7h3v1h-3zM6 7h3v1h-3zM1 8h2v1h-2zM7 8h2v1h-2zM0 9h1v1h-1zM9 9h1v1h-1z"></path><path fill="#121218" d="M3 4h1v1h-1zM6 4h1v1h-1z"></path><path fill="#E8E6DF" d="M4 6h2v1h-2z"></path></svg><span class="px" style="font-size: 13px; color: #E8E6DF">PLAYTEST</span></a>
+        <nav style="display: flex; gap: 24px; font-size: 15px"><a href="play.html" style="color: #E8E6DF; font-weight: 700">Play</a><a href="squads.html" style="color: #9C99A8">Squad</a></nav>
       </div>
-      <div style="display: flex; gap: 12px; align-items: center"><a href="squads.html" class="px" style="font-size: 10px; color: #0A0A0F; background: #00C2CF; padding: 10px 12px; border-radius: 6px">MY SQUAD</a><span style="font-size: 13px; background: #14141C; padding: 8px 12px; border-radius: 6px">GBX7…Q2LM</span></div>
+      <div class="num" style="display: flex; gap: 20px; align-items: center; font-size: 15px"><span><span style="font-weight: 700">1,640</span> <span class="mut">pts</span></span><span class="mut">GBX7…Q2LM</span></div>
     </div>
   </header>
 
-  <main style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 32px 40px 56px; display: flex; flex-direction: column; gap: 32px">
-    <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px">
-      <div><div class="px" style="font-size: 10px; color: #00C2CF">SEASON 01 · 13 DAYS LEFT</div><h1 class="px" style="margin: 14px 0 0; font-size: 26px; font-weight: 400; line-height: 1.4">WELCOME BACK, PLAYER 1</h1></div>
-      <div style="text-align: right"><div class="mut" style="font-size: 13px">Estimated payout</div><div class="px" style="font-size: 22px; color: #FDDA24; margin-top: 8px">$48.60</div></div>
-    </div>
-
-    <section class="maze" style="padding: 26px; display: flex; flex-direction: column; gap: 18px">
-      <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px"><span class="px" style="font-size: 12px">SEASON MAP</span><span class="mut" style="font-size: 13px">Each dot is a quest, mission or idea you completed</span></div>
-      <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
-        <svg width="36" height="36" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#FDDA24" d="M4 0h2v1h-2zM4 1h2v1h-2zM3 2h4v1h-4zM0 3h10v1h-10zM1 4h2v1h-2zM4 4h2v1h-2zM7 4h2v1h-2zM2 5h6v1h-6zM2 6h2v1h-2zM6 6h2v1h-2zM1 7h3v1h-3zM6 7h3v1h-3zM1 8h2v1h-2zM7 8h2v1h-2zM0 9h1v1h-1zM9 9h1v1h-1z"></path><path fill="#0A0A0F" d="M3 4h1v1h-1zM6 4h1v1h-1z"></path><path fill="#F5F3EA" d="M4 6h2v1h-2z"></path></svg>
-        <div style="flex: 1; min-width: 300px; display: flex; justify-content: space-between; align-items: center"><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on"></i><i class="dot on" style="width: 18px; height: 18px"></i><i class="dot on"></i><i class="dot on"></i><i class="dot"></i><i class="dot"></i><i class="dot" style="width: 18px; height: 18px; background: #5A5A7A"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot" style="width: 18px; height: 18px; background: #5A5A7A"></i></div>
-        <span class="px" style="font-size: 10px; color: #C9BFFF">BONUS ▶</span>
-      </div>
-      <div style="display: flex; gap: 10px; flex-wrap: wrap; font-size: 13px">
-        <span style="background: #2A2610; color: #FDDA24; padding: 6px 10px; border-radius: 6px">7 of 14 done</span>
-        <span style="background: #17172A; padding: 6px 10px; border-radius: 6px">Next bonus: try 1 more app → +100</span>
-        <span style="background: #17172A; padding: 6px 10px; border-radius: 6px">Streak: 3 weeks, play this week to reach ×1.5</span>
-      </div>
-      <div style="border-top: 1px solid #26263A; padding-top: 16px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center">
-        <div style="flex: 1 1 280px"><div class="px" style="font-size: 10px; color: #C9BFFF">ACTIVE WEEKS COUNT MORE THAN CLICKS</div><div style="font-size: 14px; color: #D9D6CC; margin-top: 8px; line-height: 1.5">Using an app in 4 different weeks scores far more than 4 times in one day.</div></div>
-        <div style="display: flex; gap: 8px">
-          <div style="width: 64px; text-align: center; background: #2A2610; border: 2px solid #FDDA24; border-radius: 6px; padding: 8px 0"><div class="px" style="font-size: 9px">WK1</div><div style="color: #FDDA24; margin-top: 6px">✓</div></div>
-          <div style="width: 64px; text-align: center; background: #2A2610; border: 2px solid #FDDA24; border-radius: 6px; padding: 8px 0"><div class="px" style="font-size: 9px">WK2</div><div style="color: #FDDA24; margin-top: 6px">✓</div></div>
-          <div style="width: 64px; text-align: center; background: #2A2610; border: 2px solid #FDDA24; border-radius: 6px; padding: 8px 0"><div class="px" style="font-size: 9px">WK3</div><div style="color: #FDDA24; margin-top: 6px">✓</div></div>
-          <div style="width: 64px; text-align: center; background: #17172A; border: 2px dashed #5A5A7A; border-radius: 6px; padding: 8px 0"><div class="px" style="font-size: 9px">WK4</div><div class="mut" style="margin-top: 6px; font-size: 12px">this week</div></div>
+  <main style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 48px 32px 72px; display: flex; flex-direction: column; gap: 56px">
+    <section class="maze" style="padding: 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+      <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 18px">
+        <div class="mut" style="font-size: 15px">Season 1 · 13 days left</div>
+        <h1 class="px" style="margin: 0; font-size: 22px; line-height: 1.5">THIS WEEK</h1>
+        <div style="font-size: 18px; color: #C9C6D2">Play this week to raise your bonus to ×1.5.</div>
+        <div style="display: flex; gap: 8px; max-width: 360px">
+          <span style="flex: 1; height: 8px; border-radius: 4px; background: #F5D33F"></span><span style="flex: 1; height: 8px; border-radius: 4px; background: #F5D33F"></span><span style="flex: 1; height: 8px; border-radius: 4px; background: #F5D33F"></span><span style="flex: 1; height: 8px; border-radius: 4px; background: #2E2E3A"></span>
         </div>
-        <div style="text-align: right"><div class="mut" style="font-size: 12px">Week multiplier</div><div class="px" style="font-size: 14px; color: #FDDA24; margin-top: 6px">×1.3 → ×1.5</div></div>
+        <div class="mut" style="font-size: 14px">3 of 4 weeks played</div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-end">
+        <div style="text-align: right"><div class="mut" style="font-size: 14px">Estimated payout</div><div class="num" style="font-size: 34px; font-weight: 700; color: #F5D33F">$48.60</div></div>
+        <a class="btn" href="mission.html" style="background: #F5D33F; color: #121218">Continue: sendall</a>
       </div>
     </section>
 
-    <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
-      <section style="flex: 3 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-        <h2 class="px" style="margin: 0; font-size: 14px; font-weight: 400">PICK A PROJECT, PLAY YOUR GAME</h2>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
-          <div class="tile" style="padding: 20px; display: flex; flex-direction: column; gap: 14px; border-top: 6px solid #FDDA24">
-            <div style="display: flex; gap: 12px; align-items: center"><img src="assets/logos/sendall.png" alt="sendall logo" style="width: 48px; height: 48px; border-radius: 10px; object-fit: cover"><div><div style="font-size: 17px; font-weight: 700">sendall</div><div class="mut" style="font-size: 13px">Bulk payments</div></div></div>
-            <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px">
-              <div style="display: flex; justify-content: space-between"><span>▣ Quest: pay in 4 different weeks · 3/4</span><span style="color: #FDDA24">+150/wk</span></div>
-              <div style="display: flex; justify-content: space-between"><span>✦ Mission: CSV batch 200+</span><span style="color: #00C2CF">≤300</span></div>
-              <div style="display: flex; justify-content: space-between"><span>✎ Ideas board · 41 posts</span><span style="color: #C9BFFF">≤80</span></div>
-            </div>
-            <a class="btn" href="mission.html" style="background: #FDDA24; color: #0A0A0F">▶ PLAY</a>
-          </div>
-          <div class="tile" style="padding: 20px; display: flex; flex-direction: column; gap: 14px; border-top: 6px solid #00C2CF">
-            <div style="display: flex; gap: 12px; align-items: center"><img src="assets/logos/zarf.png" alt="Zarf logo" style="width: 48px; height: 48px; border-radius: 10px; object-fit: cover"><div><div style="font-size: 17px; font-weight: 700">Zarf</div><div class="mut" style="font-size: 13px">USDC to any email</div></div></div>
-            <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px">
-              <div style="display: flex; justify-content: space-between"><span>▣ Quest: send to an email</span><span style="color: #FDDA24">+50</span></div>
-              <div style="display: flex; justify-content: space-between"><span>✦ Mission: claim flow on mobile</span><span style="color: #00C2CF">≤220</span></div>
-              <div style="display: flex; justify-content: space-between"><span>✎ Ideas board · 18 posts</span><span style="color: #C9BFFF">≤80</span></div>
-            </div>
-            <a class="btn" href="mission.html" style="border: 2px solid #F5F3EA; color: #F5F3EA">▶ PLAY</a>
-          </div>
-          <div class="tile" style="padding: 20px; display: flex; flex-direction: column; gap: 14px; border-top: 6px solid #C9BFFF">
-            <div style="display: flex; gap: 12px; align-items: center"><img src="assets/logos/koul.png" alt="Koul logo" style="width: 48px; height: 48px; border-radius: 10px; object-fit: cover"><div><div style="font-size: 17px; font-weight: 700">Koul</div><div class="mut" style="font-size: 13px">DeFi automation · testnet</div></div></div>
-            <div style="font-size: 13px; display: flex; justify-content: space-between"><span>✦ 4 test missions</span><span style="color: #00C2CF">≤250</span></div>
-            <a class="btn" href="mission.html" style="border: 2px solid #F5F3EA; color: #F5F3EA">▶ PLAY</a>
-          </div>
-          <div class="tile" style="padding: 20px; display: flex; flex-direction: column; gap: 14px; border-top: 6px solid #FF6B6B">
-            <div style="display: flex; gap: 12px; align-items: center"><img src="assets/logos/subrosa.png" alt="Sub Rosa logo" style="width: 48px; height: 48px; border-radius: 10px; object-fit: cover"><div><div style="font-size: 17px; font-weight: 700">Sub Rosa</div><div class="mut" style="font-size: 13px">Sealed auctions</div></div></div>
-            <div style="font-size: 13px; display: flex; justify-content: space-between"><span>▣ Quest: place a sealed bid</span><span style="color: #FDDA24">+80</span></div>
-            <a class="btn" href="mission.html" style="border: 2px solid #F5F3EA; color: #F5F3EA">▶ PLAY</a>
-          </div>
-        </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+      <section style="flex: 3 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+        <h2 style="margin: 0 0 6px; font-size: 20px">Games</h2>
+        <a class="row" href="mission.html"><img src="assets/logos/sendall.png" alt="sendall logo" style="width: 44px; height: 44px; border-radius: 10px; object-fit: cover"><div style="flex: 1; min-width: 0"><div style="font-weight: 700">sendall</div><div class="mut" style="font-size: 14px">Pay again this week · 3 tasks</div></div><span class="num" style="font-weight: 700; color: #F5D33F">+150</span></a>
+        <a class="row" href="mission.html"><img src="assets/logos/zarf.png" alt="Zarf logo" style="width: 44px; height: 44px; border-radius: 10px; object-fit: cover"><div style="flex: 1; min-width: 0"><div style="font-weight: 700">Zarf</div><div class="mut" style="font-size: 14px">Send to an email · 3 tasks</div></div><span class="num" style="font-weight: 700">+50</span></a>
+        <a class="row" href="mission.html"><img src="assets/logos/koul.png" alt="Koul logo" style="width: 44px; height: 44px; border-radius: 10px; object-fit: cover"><div style="flex: 1; min-width: 0"><div style="font-weight: 700">Koul</div><div class="mut" style="font-size: 14px">Test missions · 4 tasks</div></div><span class="num" style="font-weight: 700">≤250</span></a>
+        <a class="row" href="mission.html"><img src="assets/logos/subrosa.png" alt="Sub Rosa logo" style="width: 44px; height: 44px; border-radius: 10px; object-fit: cover"><div style="flex: 1; min-width: 0"><div style="font-weight: 700">Sub Rosa</div><div class="mut" style="font-size: 14px">Place a sealed bid · 2 tasks</div></div><span class="num" style="font-weight: 700">+80</span></a>
       </section>
 
-      <aside style="flex: 2 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-        <div style="display: flex; justify-content: space-between; align-items: baseline"><h2 class="px" style="margin: 0; font-size: 14px; font-weight: 400">HIGH SCORES</h2><a href="squads.html" style="font-size: 14px; font-weight: 700">Squads &amp; countries →</a></div>
-        <div class="tile" style="overflow-x: auto">
-          <table style="width: 100%; border-collapse: collapse">
-            <tbody>
-              <tr><td class="px" style="font-size: 11px; color: #FDDA24">1ST</td><td>ayse.xlm</td><td style="text-align: right" class="px"><span style="font-size: 11px">4,820</span></td></tr>
-              <tr><td class="px" style="font-size: 11px; color: #F5F3EA">2ND</td><td>GDQ4…8KLM</td><td style="text-align: right" class="px"><span style="font-size: 11px">4,510</span></td></tr>
-              <tr><td class="px" style="font-size: 11px; color: #F5F3EA">3RD</td><td>mert.stellar</td><td style="text-align: right" class="px"><span style="font-size: 11px">4,105</span></td></tr>
-              <tr style="background: #2A2610"><td class="px" style="font-size: 11px; color: #FDDA24">42ND</td><td style="font-weight: 700">YOU</td><td style="text-align: right" class="px"><span style="font-size: 11px; color: #FDDA24">1,640</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <h2 class="px" style="margin: 8px 0 0; font-size: 14px; font-weight: 400">LAST ROUNDS</h2>
-        <div class="tile" style="padding: 18px; display: flex; flex-direction: column; gap: 14px; font-size: 14px">
-          <div style="display: flex; justify-content: space-between; gap: 12px"><div><div>CSV import fails above 250 rows</div><div class="mut" style="font-size: 12px">Mission · referee 84/100 · confirmed</div></div><span class="px" style="font-size: 11px; color: #FDDA24">+252</span></div>
-          <div style="display: flex; justify-content: space-between; gap: 12px"><div><div>Paid again after a week</div><div class="mut" style="font-size: 12px">Quest · verified on-chain</div></div><span class="px" style="font-size: 11px; color: #FDDA24">+150</span></div>
-          <div style="display: flex; justify-content: space-between; gap: 12px"><div><div>Claim reminders by email</div><div class="mut" style="font-size: 12px">Idea · team reviewing</div></div><span class="mut" style="font-size: 12px">pending</span></div>
-        </div>
+      <aside style="flex: 2 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px"><h2 style="margin: 0; font-size: 20px">High scores</h2><a href="squads.html" style="font-size: 15px">Squads →</a></div>
+        <div class="lr num"><span class="mut" style="width: 32px">1</span><span style="flex: 1">ayse.xlm</span><span>4,820</span></div>
+        <div class="lr num"><span class="mut" style="width: 32px">2</span><span style="flex: 1">GDQ4…8KLM</span><span>4,510</span></div>
+        <div class="lr num"><span class="mut" style="width: 32px">3</span><span style="flex: 1">mert.stellar</span><span>4,105</span></div>
+        <div class="lr num" style="border-bottom: 0; color: #F5D33F; font-weight: 700"><span style="width: 32px">42</span><span style="flex: 1">You</span><span>1,640</span></div>
       </aside>
     </div>
   </main>
 </div>
-<div style="position:fixed;right:16px;bottom:16px;z-index:99;background:#14141C;border:2px solid #7A6FF0;border-radius:10px;padding:10px 12px;font:13px 'Atkinson Hyperlegible',sans-serif;display:flex;gap:10px;flex-wrap:wrap;max-width:90vw"><b style="color:#FDDA24">PROTOTYPE</b><a href="index.html" style="color:#F5F3EA">Landing</a><a href="play.html" style="color:#F5F3EA">Player</a><a href="mission.html" style="color:#F5F3EA">Mission</a><a href="squads.html" style="color:#F5F3EA">Squads</a><a href="console.html" style="color:#F5F3EA">Console</a><a href="builder.html" style="color:#F5F3EA">Builder</a></div>
+<details style="position:fixed;right:16px;bottom:16px;z-index:99;font:14px 'Atkinson Hyperlegible',sans-serif;color:#E8E6DF"><summary style="list-style:none;cursor:pointer;background:#1A1A22;border:1px solid #2E2E3A;border-radius:999px;padding:8px 14px;text-align:right">Screens</summary><div style="margin-top:8px;background:#1A1A22;border:1px solid #2E2E3A;border-radius:12px;padding:8px;display:flex;flex-direction:column"><a href="index.html" style="color:#E8E6DF;padding:6px 10px;text-decoration:none">Landing</a><a href="play.html" style="color:#E8E6DF;padding:6px 10px;text-decoration:none">Player</a><a href="mission.html" style="color:#E8E6DF;padding:6px 10px;text-decoration:none">Mission</a><a href="squads.html" style="color:#E8E6DF;padding:6px 10px;text-decoration:none">Squad</a><a href="console.html" style="color:#E8E6DF;padding:6px 10px;text-decoration:none">Console</a><a href="builder.html" style="color:#E8E6DF;padding:6px 10px;text-decoration:none">Quest builder</a></div></details>
 </body>
 </html>
